@@ -1,6 +1,6 @@
 {
   "name": "squirrelly",
-  "version": "9.1.1",
+  "version": "10.0.0",
   "description": "Lightweight, fast, and powerful JS template engine. Supports helpers, filters, template inheritance",
   "keywords": [
     "squirrelly",
