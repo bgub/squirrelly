@@ -1,4 +1,4 @@
-# Rendering API migration (unreleased)
+# Migrating to v10
 
 This breaking change separates file-rendering data from engine configuration and
 aligns callback conventions between `render` and `renderFile`.
