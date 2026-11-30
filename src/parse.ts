@@ -97,14 +97,14 @@ export default function parse (str: string, env: SqrlConfig): Array<AstObject> {
   )
 
   // Locate tag openings with a plain indexOf scan (linear), then capture only
-  // the opener's trim/prefix suffix with a sticky regex anchored at the match.
+  // the opener's trim/prefix suffix with a regex run from the match.
   // The previous `([^]*?)` + tag-open regex was O(n^2) over long literal runs:
   // a single failing exec() retries the lazy prefix at every start position.
   var tagOpenStr = env.tags[0]
   var tagOpenLen = tagOpenStr.length
   var tagOpenSuffixReg = new RegExp(
     '(-|_)?\\s*(' + prefixes + ')?\\s*',
-    'y'
+    'g'
   )
 
   var startInd = 0
@@ -280,8 +280,9 @@ export default function parse (str: string, env: SqrlConfig): Array<AstObject> {
     while ((tagOpenIndex = str.indexOf(tagOpenStr, startInd)) !== -1) {
       var precedingString = str.slice(startInd, tagOpenIndex)
       tagOpenSuffixReg.lastIndex = tagOpenIndex + tagOpenLen
-      // Sticky match anchored right after the tag opening; every group is
-      // optional so this always matches (lastIndex advances past the suffix).
+      // Every part of the pattern is optional, so it always matches exactly at
+      // lastIndex (right after the tag opening) and lastIndex advances past the
+      // suffix. A global regex behaves like a sticky one here and stays ES5.
       var tagOpenMatch = tagOpenSuffixReg.exec(str) as RegExpExecArray
       var shouldTrimRightPrecedingString = tagOpenMatch[1]
       var prefix = tagOpenMatch[2] || ''
