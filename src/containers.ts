@@ -81,7 +81,7 @@ var helpers = new Cacher<HelperFunction>({
     content: IncludeHelperContent,
     blocks: Array<HelperBlock>,
     config: SqrlConfig
-  ): string {
+  ): string | Promise<string> {
     errWithBlocksOrFilters('include', blocks, false)
     var template = config.storage.templates.get(content.params[0])
     if (!template) {
@@ -93,7 +93,7 @@ var helpers = new Cacher<HelperFunction>({
     content: IncludeHelperContent,
     blocks: Array<HelperBlock>,
     config: SqrlConfig
-  ): string {
+  ): string | Promise<string> {
     var data: GenericData = content.params[1] || {}
     data.content = content.exec()
 

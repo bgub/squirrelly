@@ -21,6 +21,7 @@
   "runkitExampleFilename": "examples/runkit.js",
   "sideEffects": false,
   "files": [
+    "MIGRATION.md",
     "dist",
     "examples"
   ],
@@ -44,8 +45,9 @@
     "release": "npm run build && np",
     "start": "rollup -c rollup.config.ts -w",
     "test": "jest --coverage",
+    "test:types": "tsc -p tsconfig.type-tests.json",
     "test:watch": "jest --coverage --watch",
-    "test:prod": "npm run lint && npm run test -- --no-cache",
+    "test:prod": "npm run lint && npm run test:types && npm run test -- --no-cache",
     "deploy-docs": "ts-node tools/gh-pages-publish",
     "commit": "git-cz",
     "format": "prettier-standard --format '{src,test}/**/*.ts'"

@@ -1,6 +1,7 @@
 // express is set like: app.engine('html', require('squirrelly').renderFile)
 
 import SqrlErr from './err'
+import handleCallback from './render-callback'
 import compile from './compile'
 import { getConfig } from './config'
 import { getPath, readFile, loadFile } from './file-utils'
@@ -79,11 +80,9 @@ function tryHandleCache (options: FileOptions, data: object, cb: CallbackFn) {
       throw SqrlErr("Please provide a callback function, this env doesn't support Promises")
     }
   } else {
-    try {
-      handleCache(options)(data, options, cb)
-    } catch (err) {
-      return cb(err as Error)
-    }
+    return handleCallback(function () {
+      return handleCache(options)(data, options)
+    }, cb)
   }
 }
 
@@ -106,14 +105,21 @@ function includeFile (path: string, options: SqrlConfig) {
   return handleCache(newFileOptions as FileOptions)
 }
 
-function renderFile (filename: string, data: DataObj, cb?: CallbackFn) {
-  data = data || {}
-  var Config: FileOptions = getConfig((data as PartialConfig)) as FileOptions
-  // TODO: make sure above doesn't error. We do set filename down below
+function renderFile (
+  filename: string,
+  data: DataObj,
+  configOrCb?: PartialConfig | CallbackFn,
+  cb?: CallbackFn
+) {
+  if (typeof configOrCb === 'function') {
+    cb = configOrCb
+    configOrCb = undefined
+  }
 
-  Config.filename = filename // Make sure filename is right
+  var Config = getConfig(configOrCb || {}) as FileOptions
+  Config.filename = filename
 
-  return tryHandleCache(Config, data, cb as CallbackFn)
+  return tryHandleCache(Config, data || {}, cb as CallbackFn)
 }
 
 export { includeFile, renderFile }

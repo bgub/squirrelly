@@ -65,6 +65,8 @@ We know nobody reads through the long and boring documentation in the ReadMe any
 
 📝 [https://squirrelly.js.org](https://squirrelly.js.org)
 
+For the unreleased rendering API changes, see the [migration guide](MIGRATION.md).
+
 ## 📓 Examples
 
 ### Simple Template

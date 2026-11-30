@@ -16,8 +16,8 @@ export default function compileToString (str: string, env: SqrlConfig) {
     "var tR='';" +
     (env.useWith ? 'with(' + env.varName + '||{}){' : '') +
     compileScope(buffer, env) +
-    'if(cb){cb(null,tR)} return tR' +
-    (env.useWith ? '}' : '')
+    (env.useWith ? '}' : '') +
+    'if(cb){cb(null,tR)} return tR'
 
   if (env.plugins) {
     for (var i = 0; i < env.plugins.length; i++) {
