@@ -21,6 +21,7 @@
   "runkitExampleFilename": "examples/runkit.js",
   "sideEffects": false,
   "files": [
+    "MIGRATION.md",
     "dist",
     "examples"
   ],
@@ -44,12 +45,11 @@
     "release": "npm run build && np",
     "start": "rollup -c rollup.config.ts -w",
     "test": "jest --coverage",
+    "test:types": "tsc -p tsconfig.type-tests.json",
     "test:watch": "jest --coverage --watch",
-    "test:prod": "npm run lint && npm run test -- --no-cache",
+    "test:prod": "npm run lint && npm run test:types && npm run test -- --no-cache",
     "deploy-docs": "ts-node tools/gh-pages-publish",
-    "report-coverage": "cat ./coverage/lcov.info | coveralls",
     "commit": "git-cz",
-    "travis-deploy-once": "travis-deploy-once --pro",
     "format": "prettier-standard --format '{src,test}/**/*.ts'"
   },
   "lint-staged": {
@@ -111,7 +111,6 @@
     "@typescript-eslint/parser": "^4.0.1",
     "colors": "^1.4.0",
     "commitizen": "^4.2.1",
-    "coveralls": "^3.1.0",
     "cross-env": "^7.0.2",
     "cz-conventional-changelog": "^3.3.0",
     "eslint": "^7.8.0",
@@ -139,7 +138,6 @@
     "rollup-plugin-terser": "^7.0.1",
     "rollup-plugin-typescript2": "^0.27.2",
     "shelljs": "^0.8.4",
-    "travis-deploy-once": "^5.0.11",
     "ts-jest": "^26.3.0",
     "ts-node": "^9.0.0",
     "typedoc": "^0.19.0",

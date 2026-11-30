@@ -20,7 +20,7 @@ export function includeFileHelper (
   content: IncludeHelperBlock,
   blocks: Array<HelperBlock>,
   config: SqrlConfig
-): string {
+): string | Promise<string> {
   if (blocks && blocks.length > 0) {
     throw SqrlErr("Helper 'includeFile' doesn't accept blocks")
   }
@@ -31,7 +31,7 @@ export function extendsFileHelper (
   content: IncludeHelperBlock,
   blocks: Array<HelperBlock>,
   config: SqrlConfig
-): string {
+): string | Promise<string> {
   var data: GenericData = content.params[1] || {}
 
   data.content = content.exec()

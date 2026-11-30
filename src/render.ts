@@ -1,4 +1,5 @@
 import compile from './compile'
+import handleCallback from './render-callback'
 import { getConfig } from './config'
 import { promiseImpl } from './utils'
 import SqrlErr from './err'
@@ -34,33 +35,35 @@ function handleCache (template: string | TemplateFunction, options: SqrlConfig):
 export default function render (
   template: string | TemplateFunction,
   data: object,
-  env?: PartialConfig,
+  configOrCb?: PartialConfig | CallbackFn,
   cb?: CallbackFn
 ) {
-  var options = getConfig(env || {})
+  if (typeof configOrCb === 'function') {
+    cb = configOrCb
+    configOrCb = undefined
+  }
+  var options = getConfig(configOrCb || {})
+
+  if (cb) {
+    return handleCallback(function () {
+      return handleCache(template, options)(data, options)
+    }, cb)
+  }
 
   if (options.async) {
     var result
-    if (!cb) {
-      // No callback, try returning a promise
-      if (typeof promiseImpl === 'function') {
-        return new promiseImpl(function (resolve: Function, reject: Function) {
-          try {
-            result = handleCache(template, options)(data, options)
-            resolve(result)
-          } catch (err) {
-            reject(err)
-          }
-        })
-      } else {
-        throw SqrlErr("Please provide a callback function, this env doesn't support Promises")
-      }
+    // No callback, try returning a promise
+    if (typeof promiseImpl === 'function') {
+      return new promiseImpl(function (resolve: Function, reject: Function) {
+        try {
+          result = handleCache(template, options)(data, options)
+          resolve(result)
+        } catch (err) {
+          reject(err)
+        }
+      })
     } else {
-      try {
-        handleCache(template, options)(data, options, cb)
-      } catch (err) {
-        return cb(err as Error)
-      }
+      throw SqrlErr("Please provide a callback function, this env doesn't support Promises")
     }
   } else {
     return handleCache(template, options)(data, options)

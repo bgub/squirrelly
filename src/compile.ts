@@ -7,7 +7,7 @@ import SqrlErr from './err'
 
 import { SqrlConfig, PartialConfig } from './config'
 import { CallbackFn } from './file-handlers'
-export type TemplateFunction = (data: object, config: SqrlConfig, cb?: CallbackFn) => string
+export type TemplateFunction = (data: object, config: SqrlConfig, cb?: CallbackFn) => string | Promise<string>
 
 /* END TYPES */
 

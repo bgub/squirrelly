@@ -13,10 +13,9 @@
 [logo]: https://img.shields.io/badge/all_contributors-5-orange.svg 'Number of contributors on All-Contributors'
 <!-- ALL-CONTRIBUTORS-BADGE:END -->
 
-![GitHub package.json version (master)](https://img.shields.io/github/package-json/v/squirrellyjs/squirrelly/master?label=current%20version)
-[![Travis](https://img.shields.io/travis/com/squirrellyjs/squirrelly/master.svg)](https://travis-ci.com/squirrellyjs/squirrelly)
+![GitHub package.json version (master)](https://img.shields.io/github/package-json/v/bgub/squirrelly/master?label=current%20version)
+[![CI](https://github.com/bgub/squirrelly/actions/workflows/ci.yml/badge.svg)](https://github.com/bgub/squirrelly/actions/workflows/ci.yml)
 [![All Contributors][logo]](#contributors-)
-[![Coveralls](https://img.shields.io/coveralls/squirrellyjs/squirrelly.svg)](https://coveralls.io/github/squirrellyjs/squirrelly)
 [![Code Shelter](https://www.codeshelter.co/static/badges/badge-flat.svg)](https://www.codeshelter.co/)
 [![Donate](https://img.shields.io/badge/donate-paypal-blue.svg)](https://paypal.me/bengubler)
 
@@ -65,6 +64,8 @@ Simply put, Squirrelly is super lightweight, super fast, super powerful, and sup
 We know nobody reads through the long and boring documentation in the ReadMe anyway, so head over to the documentation website:
 
 📝 [https://squirrelly.js.org](https://squirrelly.js.org)
+
+Upgrading from v9? See the [v10 migration guide](MIGRATION.md).
 
 ## 📓 Examples
 

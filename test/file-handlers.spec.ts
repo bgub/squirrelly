@@ -26,7 +26,7 @@ describe('File handlers test', () => {
       }
     }
 
-    renderFile(filePath, { name: 'Ada Lovelace', async: true }, cb)
+    renderFile(filePath, { name: 'Ada Lovelace' }, { async: true }, cb)
   })
 
   it('parses a simple template w/ a callback', async () => {
@@ -36,7 +36,7 @@ describe('File handlers test', () => {
   })
 
   it('parses a simple template w/ cache', async () => {
-    renderFile(filePath, { name: 'Ben', cache: true }, function (err, res) {
+    renderFile(filePath, { name: 'Ben' }, { cache: true }, function (err, res) {
       expect(res).toEqual('Hi Ben')
     })
   })
