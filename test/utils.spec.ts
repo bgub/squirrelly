@@ -15,6 +15,10 @@ describe('Whitespace trim', () => {
     it('WS newline', () => {
       expect(trimWS('\njestjs', defaultConfig, '-')).toBe('jestjs')
     })
+    it('removes exactly one CRLF in newline mode', () => {
+      expect(trimWS('\r\njestjs', defaultConfig, '-')).toBe('jestjs')
+      expect(trimWS('\r\n\r\njestjs', defaultConfig, '-')).toBe('\r\njestjs')
+    })
     it('WS slurp and WS newline are equal with nl or newline of whitespace', () => {
       Object.defineProperty(String.prototype, 'trimLeft', { value: undefined })
       expect(trimWS(' jestjs', defaultConfig, '_')).toBe(trimWS('\njestjs', defaultConfig, '-'))

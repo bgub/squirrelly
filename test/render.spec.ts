@@ -12,6 +12,13 @@ describe('Simple Render checks', () => {
     it('String trimming works', () => {
       expect(render('Hi \n{{-it.name_}}  !', { name: 'Ada Lovelace' })).toEqual('Hi Ada Lovelace!')
     })
+    it('renders the same loop output for LF and CRLF templates', () => {
+      const lines = ['{{@foreach(it) => key, val}}', '{{key}}={{val}}', '{{/foreach}}']
+      const values = { COLOR: 'green', SIZE: 'small' }
+
+      expect(render(lines.join('\n'), values)).toBe('COLOR=greenSIZE=small')
+      expect(render(lines.join('\r\n'), values)).toBe('COLOR=greenSIZE=small')
+    })
     it('Rendering function works', () => {
       expect(render(compile('Hi \n{{-it.name_}}  !'), { name: 'Ada Lovelace' })).toEqual(
         'Hi Ada Lovelace!'
