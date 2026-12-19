@@ -92,7 +92,7 @@ function trimWS(
   } else if (leftTrim === '-' || leftTrim === 'nl') {
     // console.log('trimming left nl' + leftTrim)
     // nl trim
-    str = str.replace(/^(?:\n|\r|\r\n)/, '')
+    str = str.replace(/^(?:\r\n|\n|\r)/, '')
   }
 
   if (rightTrim === '_' || rightTrim === 'slurp') {
