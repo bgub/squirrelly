@@ -83,9 +83,9 @@ function getPath (path: string, options: SqrlConfig) {
     }
     // Then look in any views directories
     if (!includePath) {
+      var viewList = views ? (Array.isArray(views) ? views : [views]) : []
       if (
-        Array.isArray(views) &&
-        views.some(function (v) {
+        viewList.some(function (v) {
           filePath = getWholeFilePath(path, v, true)
           return getFs().existsSync(filePath)
         })
