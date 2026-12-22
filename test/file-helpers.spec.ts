@@ -30,6 +30,19 @@ describe('include works', () => {
     expect(renderedTemplate).toEqual('This is a random template. Hey Ben')
   })
 
+  it('"includeFile" works with "views" as a single string', async () => {
+    var renderedTemplate = render(
+      '{{@includeFile("randomtemplate", it)/}}',
+      { user: 'Ben' },
+      {
+        filename: path.join(__dirname, 'templates/placeholder.sqrl'),
+        views: path.join(__dirname, 'othertemplates')
+      }
+    )
+
+    expect(renderedTemplate).toEqual('This is a random template. Hey Ben')
+  })
+
   it('simple parser works with "include"', async () => {
     var renderedTemplate = render('{{@include("test-template", it)/}}', { name: 'Ben' })
 
