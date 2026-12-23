@@ -81,4 +81,73 @@ describe('Async Loops', () => {
       await Sqrl.render(asyncLoopTemplate, { key1: 'prop1', key2: 'prop2' }, { async: true })
     ).toEqual('\nHI FROM ASYNC,key1,prop1\nHI FROM ASYNC,key2,prop2\n')
   })
+
+  // Stops a loop that runs past the end instead of letting it run forever
+  async function failAfterFirstCall (calls: Array<unknown>) {
+    calls.push(1)
+    if (calls.length > 1) throw new Error('ran past the end')
+    return ''
+  }
+
+  it('Looping over an empty array renders nothing', async () => {
+    Sqrl.filters.define('count', failAfterFirstCall)
+    var calls: Array<unknown> = []
+
+    expect(
+      await Sqrl.render(
+        '[{{@async each(it.items) => item}}{{it.calls | async count}}{{/each}}]',
+        { items: [], calls: calls },
+        { async: true }
+      )
+    ).toEqual('[]')
+    expect(calls.length).toEqual(0)
+  })
+
+  it('Looping over a value without a length renders nothing', async () => {
+    Sqrl.filters.define('count', failAfterFirstCall)
+    var calls: Array<unknown> = []
+
+    expect(
+      await Sqrl.render(
+        '[{{@async each(it.items) => item}}{{it.calls | async count}}{{/each}}]',
+        { items: new Set([1]), calls: calls },
+        { async: true }
+      )
+    ).toEqual('[]')
+    expect(calls.length).toEqual(0)
+  })
+
+  it('Looping over an empty object renders nothing', async () => {
+    Sqrl.filters.define('count', failAfterFirstCall)
+    var calls: Array<unknown> = []
+
+    expect(
+      await Sqrl.render(
+        '[{{@async foreach(it.items) => key, val}}{{it.calls | async count}}{{/foreach}}]',
+        { items: {}, calls: calls },
+        { async: true }
+      )
+    ).toEqual('[]')
+    expect(calls.length).toEqual(0)
+  })
+
+  it('An error in the body of an array loop rejects', async () => {
+    await expect(
+      Sqrl.render(
+        '{{@async each(it.items) => item}}{{item.a.b}}{{/each}}',
+        { items: [{ a: { b: 1 } }, {}] },
+        { async: true }
+      )
+    ).rejects.toThrow(TypeError)
+  })
+
+  it('An error in the body of an object loop rejects', async () => {
+    await expect(
+      Sqrl.render(
+        '{{@async foreach(it.items) => key, val}}{{val.a.b}}{{/foreach}}',
+        { items: { x: { a: { b: 1 } }, y: {} } },
+        { async: true }
+      )
+    ).rejects.toThrow(TypeError)
+  })
 })

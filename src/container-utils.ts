@@ -20,16 +20,18 @@ export function asyncArrLoop(
   index: number,
   fn: Function,
   res: string,
-  cb: Function
+  cb: Function,
+  onError: Function
 ) {
-  fn(arr[index], index).then(function (val: string) {
-    res += val
-    if (index === arr.length - 1) {
-      cb(res)
-    } else {
-      asyncArrLoop(arr, index + 1, fn, res, cb)
-    }
-  })
+  if (index < arr.length) {
+    fn(arr[index], index)
+      .then(function (val: string) {
+        asyncArrLoop(arr, index + 1, fn, res + val, cb, onError)
+      })
+      .catch(onError)
+  } else {
+    cb(res)
+  }
 }
 
 export function asyncObjLoop(
@@ -38,16 +40,18 @@ export function asyncObjLoop(
   index: number,
   fn: Function,
   res: string,
-  cb: Function
+  cb: Function,
+  onError: Function
 ) {
-  fn(keys[index], obj[keys[index]]).then(function (val: string) {
-    res += val
-    if (index === keys.length - 1) {
-      cb(res)
-    } else {
-      asyncObjLoop(obj, keys, index + 1, fn, res, cb)
-    }
-  })
+  if (index < keys.length) {
+    fn(keys[index], obj[keys[index]])
+      .then(function (val: string) {
+        asyncObjLoop(obj, keys, index + 1, fn, res + val, cb, onError)
+      })
+      .catch(onError)
+  } else {
+    cb(res)
+  }
 }
 
 var escMap: EscapeMap = {

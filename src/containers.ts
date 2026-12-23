@@ -49,8 +49,8 @@ var helpers = new Cacher<HelperFunction>({
     errWithBlocksOrFilters('each', blocks, false)
 
     if (content.async) {
-      return new Promise(function (resolve) {
-        asyncArrLoop(arr, 0, content.exec, res, resolve)
+      return new Promise(function (resolve, reject) {
+        asyncArrLoop(arr, 0, content.exec, res, resolve, reject)
       })
     } else {
       for (var i = 0; i < arr.length; i++) {
@@ -64,8 +64,8 @@ var helpers = new Cacher<HelperFunction>({
     errWithBlocksOrFilters('foreach', blocks, false)
 
     if (content.async) {
-      return new Promise(function (resolve) {
-        asyncObjLoop(obj, Object.keys(obj), 0, content.exec, '', resolve)
+      return new Promise(function (resolve, reject) {
+        asyncObjLoop(obj, Object.keys(obj), 0, content.exec, '', resolve, reject)
       })
     } else {
       var res = ''
